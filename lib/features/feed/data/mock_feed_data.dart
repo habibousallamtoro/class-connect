@@ -1,0 +1,111 @@
+import 'package:class_connect/features/feed/domain/feed_item.dart';
+
+String _id(String prefix, int i) => '$prefix-$i-${DateTime.now().millisecondsSinceEpoch}';
+
+final List<FeedItem> mockFeedItems = [
+  // POSTS
+  FeedItem(
+    id: _id('post', 1),
+    kind: FeedKind.post,
+    authorName: 'Habibou Sall',
+    authorInitials: 'HS',
+    title: 'Post',
+    body: 'Nouvelle feature live sur ClassConnect 🚀\n\nLikes + commentaires OK ✅',
+    createdAt: DateTime.now().subtract(const Duration(minutes: 18)),
+    likes: 24,
+    likedByMe: false,
+    comments: const <FeedComment>[],
+    imageAsset: 'assets/images/welcome_illustration.png',
+  ),
+  FeedItem(
+    id: _id('post', 2),
+    kind: FeedKind.post,
+    authorName: 'Awa Diop',
+    authorInitials: 'AD',
+    title: 'Post',
+    body: 'Révision en groupe ce soir. Motivation: 3/10 mais on va survivre.',
+    createdAt: DateTime.now().subtract(const Duration(hours: 2, minutes: 5)),
+    likes: 12,
+    likedByMe: false,
+    comments: const <FeedComment>[],
+    imageAsset: 'assets/images/onboarding_2_illustration.png',
+  ),
+
+  // ANNONCES
+  FeedItem(
+    id: _id('annonce', 1),
+    kind: FeedKind.annonce,
+    authorName: 'Administration',
+    authorInitials: 'AD',
+    title: 'Changement de salle',
+    body: 'Le cours de demain (10h) passe en Salle B204. Merci de partager.',
+    createdAt: DateTime.now().subtract(const Duration(hours: 4)),
+    likes: 5,
+    likedByMe: false,
+    comments: const <FeedComment>[],
+  ),
+  FeedItem(
+    id: _id('annonce', 2),
+    kind: FeedKind.annonce,
+    authorName: 'Délégué de classe',
+    authorInitials: 'DC',
+    title: 'Groupe de projet',
+    body: 'Deadline: vendredi 18h. Déposez vos parties sur le drive avant 16h.',
+    createdAt: DateTime.now().subtract(const Duration(days: 1, hours: 3)),
+    likes: 9,
+    likedByMe: false,
+    comments: const <FeedComment>[],
+  ),
+
+  // QUESTIONS
+  FeedItem(
+    id: _id('question', 1),
+    kind: FeedKind.question,
+    authorName: 'Fatou Ndiaye',
+    authorInitials: 'FN',
+    title: 'SQLite / Flutter',
+    body: 'Quelle est la meilleure approche pour migrer une table sans casser les données ?',
+    createdAt: DateTime.now().subtract(const Duration(hours: 6, minutes: 20)),
+    likes: 7,
+    likedByMe: false,
+    comments: const <FeedComment>[],
+  ),
+  FeedItem(
+    id: _id('question', 2),
+    kind: FeedKind.question,
+    authorName: 'Moussa Ba',
+    authorInitials: 'MB',
+    title: 'UI',
+    body: 'Vous préférez TabBar ou BottomNavigation pour ClassConnect ?',
+    createdAt: DateTime.now().subtract(const Duration(days: 2, hours: 1)),
+    likes: 3,
+    likedByMe: false,
+    comments: const <FeedComment>[],
+  ),
+
+  // CHATS
+  FeedItem(
+    id: _id('chat', 1),
+    kind: FeedKind.chat,
+    authorName: 'Habibou Sall',
+    authorInitials: 'HS',
+    title: 'Message',
+    body: 'Je viens de push la dernière version, dites-moi si vous voyez un bug.',
+    createdAt: DateTime.now().subtract(const Duration(minutes: 50)),
+    likes: 4,
+    likedByMe: false,
+    comments: const <FeedComment>[],
+  ),
+  FeedItem(
+    id: _id('chat', 2),
+    kind: FeedKind.chat,
+    authorName: 'Awa Diop',
+    authorInitials: 'AD',
+    title: 'Message',
+    body: 'OK je teste sur Chrome et Android.',
+    createdAt: DateTime.now().subtract(const Duration(minutes: 40)),
+    likes: 2,
+    likedByMe: false,
+    comments: const <FeedComment>[],
+  ),
+];
